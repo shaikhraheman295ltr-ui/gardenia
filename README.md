@@ -6,7 +6,7 @@
 
 <img src="assets/preview.gif" width="320" alt="Gardenia animation">
 
-[![Live demo](https://img.shields.io/badge/▶_Live_demo-gardenia--one.vercel.app-000000?logo=vercel&logoColor=white)](https://gardenia-one.vercel.app)
+[![Live demo](https://img.shields.io/badge/Live_Demo-Vercel-000000?logo=vercel&logoColor=white)](https://gardenia-one.vercel.app)
 
 **▶ Watch it live:** **[gardenia-one.vercel.app](https://gardenia-one.vercel.app)** — the bouquet plays right in your browser.
 
