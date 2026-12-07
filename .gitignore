@@ -1,0 +1,9 @@
+.venv/
+.vscode/
+__pycache__/
+.vercel/
+preview_*.png
+*.mp4
+!gardenia.mp4
+
+.vercel

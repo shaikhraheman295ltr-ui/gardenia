@@ -1,0 +1,17 @@
+# Deploy only the static demo page and its media
+.venv/
+__pycache__/
+.vscode/
+.vercel/
+.git/
+
+*.py
+*.bat
+*.vsix
+*.md
+requirements.txt
+.gitignore
+.vercelignore
+
+preview_*.png
+gardenia_540.mp4

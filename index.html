@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gardenia — a flower grown in code</title>
+<meta name="description" content="A procedural 3D gardenia bouquet, rendered entirely in Python with NumPy and OpenCV.">
+<style>
+  :root {
+    --bg: #030405;
+    --panel: #0a0c0a;
+    --ink: #f4f1e6;
+    --muted: #9a9c92;
+    --line: rgba(244, 241, 230, .14);
+    --ivory: #f2ecda;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background:
+      radial-gradient(60% 50% at 50% 0%, rgba(52, 74, 42, .18), transparent 70%),
+      radial-gradient(40% 40% at 85% 90%, rgba(35, 48, 30, .12), transparent 70%),
+      var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(2rem, 6vw, 6rem);
+    width: min(1180px, 100% - 3rem);
+    margin: 0 auto;
+    padding: 3rem 0;
+  }
+  .stage {
+    position: relative;
+    flex: 0 0 auto;
+  }
+  .stage::before {
+    content: "";
+    position: absolute;
+    inset: 6% 2% 4%;
+    background: radial-gradient(50% 50% at 50% 50%, rgba(120, 150, 90, .16), transparent 70%);
+    filter: blur(40px);
+    pointer-events: none;
+  }
+  video {
+    position: relative;
+    display: block;
+    height: min(78vh, 760px);
+    aspect-ratio: 9 / 16;
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .65);
+    background: #000;
+  }
+  .copy { max-width: 34rem; }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    font-size: .72rem;
+    letter-spacing: .32em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.4rem;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 2.2rem;
+    height: 1px;
+    background: var(--line);
+  }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: clamp(2.6rem, 6vw, 4.6rem);
+    line-height: 1.02;
+    letter-spacing: -.02em;
+    margin-bottom: 1.2rem;
+  }
+  h1 em {
+    font-style: italic;
+    color: #d8dcc6;
+  }
+  .lede {
+    color: var(--muted);
+    font-size: clamp(.95rem, 1.6vw, 1.08rem);
+    line-height: 1.75;
+    max-width: 30rem;
+    margin-bottom: 2rem;
+  }
+  .lede strong { color: var(--ink); font-weight: 500; }
+  .actions { display: flex; flex-wrap: wrap; gap: .8rem; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    padding: .78rem 1.3rem;
+    border-radius: 999px;
+    font-size: .9rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: transform .18s ease, background .18s ease, border-color .18s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.primary { background: var(--ivory); color: #14140f; }
+  .btn.primary:hover { background: #fff; }
+  .btn.ghost { border: 1px solid var(--line); color: var(--ink); }
+  .btn.ghost:hover { border-color: rgba(244, 241, 230, .35); background: rgba(255, 255, 255, .04); }
+  .meta {
+    margin-top: 2.4rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem 1.6rem;
+    color: var(--muted);
+    font-size: .78rem;
+    letter-spacing: .04em;
+  }
+  footer {
+    width: min(1180px, 100% - 3rem);
+    margin: 0 auto;
+    padding: 1.4rem 0 2rem;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .5rem;
+    color: var(--muted);
+    font-size: .78rem;
+  }
+  footer a { color: var(--ink); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  @media (max-width: 820px) {
+    .wrap { flex-direction: column; gap: 2.5rem; padding: 2.2rem 0 1rem; text-align: center; }
+    .stage::before { display: none; }
+    video { height: min(62vh, 560px); }
+    .eyebrow { justify-content: center; }
+    .lede { margin-inline: auto; }
+    .actions { justify-content: center; }
+    .meta { justify-content: center; }
+    footer { justify-content: center; text-align: center; }
+  }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="stage">
+      <video src="gardenia.mp4" poster="assets/poster.jpg" autoplay muted loop playsinline></video>
+    </div>
+
+    <div class="copy">
+      <p class="eyebrow">Procedural botany</p>
+      <h1>A gardenia,<br><em>grown in code.</em></h1>
+      <p class="lede">
+        Three creamy gardenias and two twisted buds, built from scratch in
+        <strong>Python</strong> with <strong>NumPy</strong> and <strong>OpenCV</strong> —
+        petals unfold grain by grain, lit and rendered entirely on the CPU,
+        then encoded with FFmpeg. No 3D engine, no GPU, no assets.
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="gardenia.mp4" download>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download video
+        </a>
+        <a class="btn ghost" href="https://github.com/shaikhraheman295ltr-ui/gardenia" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          View source
+        </a>
+      </div>
+      <div class="meta">
+        <span>1440 × 2560 · 30 fps · 14 s</span>
+        <span>NumPy · OpenCV · FFmpeg</span>
+        <span>No GPU</span>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <span>Developed by <a href="https://github.com/suhailxhan" target="_blank" rel="noopener">Suhail Khan</a></span>
+    <span>Rendered frame by frame, one petal at a time.</span>
+  </footer>
+</body>
+</html>
